@@ -8,7 +8,12 @@ parser.add_argument("daypart")
 parser.add_argument("-t", "--test", action="store_true")
 args = parser.parse_args()
 
-switcher = {"0101": day01.part1, "0102": day01.part2, "0201": day02.part1}
+switcher = {
+    "0101": day01.part1,
+    "0102": day01.part2,
+    "0201": day02.part1,
+    "0202": day02.part2,
+}
 
 result = switcher.get(args.daypart, lambda: "Not implemented")(args.test)
 print(result)
