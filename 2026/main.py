@@ -2,6 +2,7 @@ import argparse
 
 from day01 import day01
 from day02 import day02
+from day03 import day03
 
 parser = argparse.ArgumentParser(prog="Advent of Code 2026")
 parser.add_argument("daypart")
@@ -13,6 +14,7 @@ switcher = {
     "0102": day01.part2,
     "0201": day02.part1,
     "0202": day02.part2,
+    "0301": day03.part1,
 }
 
 result = switcher.get(args.daypart, lambda: "Not implemented")(args.test)
