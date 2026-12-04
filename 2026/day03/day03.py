@@ -24,18 +24,18 @@ def part2(is_test=False):
 
 
 def _num_squares(matrix):
-    max = len(matrix) - 1  # input is a square
+    last = len(matrix) - 1  # input is a square
     num_squares = 0
     for r, line in enumerate(matrix):
-        if r < max:
+        if r < last:
             for c, char in enumerate(line):
-                if c < max and char == "#":
+                if c < last and char == "#":
                     for nc, nchar in enumerate(line[c + 1 :]):
                         edge_size = nc + 1
                         bottom_row = r + edge_size
                         if (
                             nchar == "#"
-                            and bottom_row <= max
+                            and bottom_row <= last
                             and matrix[bottom_row][c] == "#"
                             and matrix[bottom_row][c + edge_size] == "#"
                         ):
@@ -45,37 +45,30 @@ def _num_squares(matrix):
 
 
 def _num_rotated_squares(matrix):
-    max = len(matrix) - 1  # input is a square
+    last = len(matrix) - 1  # input is a square
     num_rotated_squares = 0
     for r, line in enumerate(matrix):
-        if r < max:
+        if r < last:
             for c, char in enumerate(line):
-                if c < max and char == "#":
+                if c < last and char == "#":
                     for r1, nline in enumerate(matrix[r + 1 :]):
-                        if r1 < max:
+                        if r1 < last:
                             for c1, nchar in enumerate(nline[c + 1 :]):
                                 if nchar == "#":
-                                    try:
-                                        row_diff = r1 + 1
-                                        col_diff = c1 + 1
-                                        r2 = r + row_diff + col_diff
-                                        c2 = c + col_diff - row_diff
-                                        r3 = r + col_diff
-                                        c3 = c - row_diff
-                                        if (
-                                            r2 >= 0
-                                            and r2 <= max
-                                            and c2 >= 0
-                                            and c2 <= max
-                                            and r3 >= 0
-                                            and r3 <= max
-                                            and c3 >= 0
-                                            and c3 <= max
-                                            and matrix[r2][c2] == "#"
-                                            and matrix[r3][c3] == "#"
-                                        ):
-                                            num_rotated_squares += 1
-                                    except IndexError:
-                                        continue
+                                    row_diff = r1 + 1
+                                    col_diff = c1 + 1
+                                    r2 = r + row_diff + col_diff
+                                    c2 = c + col_diff - row_diff
+                                    r3 = r + col_diff
+                                    c3 = c - row_diff
+                                    if (
+                                        0 <= r2 <= last
+                                        and 0 <= c2 <= last
+                                        and 0 <= r3 <= last
+                                        and 0 <= c3 <= last
+                                        and matrix[r2][c2] == "#"
+                                        and matrix[r3][c3] == "#"
+                                    ):
+                                        num_rotated_squares += 1
 
     return num_rotated_squares
