@@ -15,6 +15,7 @@ switcher = {
     "0201": day02.part1,
     "0202": day02.part2,
     "0301": day03.part1,
+    "0302": day03.part2,
 }
 
 result = switcher.get(args.daypart, lambda: "Not implemented")(args.test)
