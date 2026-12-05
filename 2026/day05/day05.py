@@ -7,28 +7,17 @@ def part1(is_test=False):
     filename = "test_input.txt" if is_test else "input.txt"
 
     with (Path(__file__).parent / filename).open() as f:
-        numbers, ops = _parse_buttons(f.readline())
+        buttons = _parse_buttons(f.readline())
 
-    num_ops = numbers + ops
-    combos_of_two = product(num_ops, repeat=2)
-    combos_of_thr = product(num_ops, repeat=3)
-    seqs = [numbers] + list(combos_of_two) + list(combos_of_thr)
+    combos_of_two = product(buttons, repeat=2)
+    combos_of_thr = product(buttons, repeat=3)
+    seqs = [buttons] + list(combos_of_two) + list(combos_of_thr)
 
-    results = set(map(_eval_sequence, seqs))
-    return sum(results)
+    return sum(set(map(_eval_sequence, seqs)))
 
 
 def _parse_buttons(line):
-    numbers = []
-    ops = []
-    for button in line.split():
-        num_or_op = fullmatch(r"\[(.*)\]", button).group(1)
-        if len(num_or_op) == 1:
-            numbers.append(num_or_op)
-        else:
-            ops.append(num_or_op)
-
-    return numbers, ops
+    return [fullmatch(r"\[(.*)\]", button).group(1) for button in line.split()]
 
 
 def _eval_sequence(sequence):
