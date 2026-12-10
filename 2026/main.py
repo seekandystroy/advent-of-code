@@ -19,6 +19,7 @@ switcher = {
     "0301": day03.part1,
     "0302": day03.part2,
     "0401": day04.part1,
+    "0402": day04.part2,
     "0501": day05.part1,
     "0502": day05.part2,
 }

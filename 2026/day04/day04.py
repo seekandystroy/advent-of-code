@@ -2,10 +2,17 @@ from pathlib import Path
 
 
 def part1(is_test=False):
-    filename = "test_input.txt" if is_test else "input.txt"
+    filename = "test_input1.txt" if is_test else "input.txt"
 
     with (Path(__file__).parent / filename).open() as f:
         return sum(map(_min_instructions, [line.strip() for line in f]))
+
+
+def part2(is_test=False):
+    filename = "test_input2.txt" if is_test else "input.txt"
+
+    with (Path(__file__).parent / filename).open() as f:
+        return _min_instructions("".join([line.strip() for line in f]))
 
 
 def _min_instructions(line):
